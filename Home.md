@@ -13,7 +13,8 @@
 The controller have to contain the following:
 * Reading from the text file that was created in the 3. point
 * Uploading the tables from the file
-* Define action on default and additional actions on the tables
+* Define action on default and additional actions on the tables  
+The function name should be: fill_<table_name>_table
 
 5. Extend examples.cfg with the new testcase  
 `<case_name>@test              arch=dpdk hugepages=256  model=v1model smem 2cores 0ports   noeal ctr=<case_name> ctrcfg=examples/<case_name>_test_table.txt`  
