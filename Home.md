@@ -20,6 +20,11 @@ The function name should be: fill_<table_name>_table
 `<case_name>@test              arch=dpdk hugepages=256  model=v1model smem 2cores 0ports   noeal ctr=<case_name> ctrcfg=examples/<case_name>_test_table.txt`  
 **In case you use Virtual Machine: If you define 2scores you have to give the same amount for the VM**
 
+6. Add case to makefile under  
+`/src/hardware_dep/shared/ctrl_plane/ `   
+`dpdk_load_balance_controller: handlers.c controller.c messages.c sock_helpers.c threadpool.c fifo.c pdk_load_balance_controller.c`  
+`$(CC) $(CFLAGS) $(LIB) handlers.c controller.c messages.c sock_helpers.c threadpool.c fifo.c dpdk_load_balance_controller.c -o dpdk_load_balance_controller`
+
 # FAQ
 ### Missing json file
 There is some "not totally clear" JSON error when the file is missing in the runtime.
